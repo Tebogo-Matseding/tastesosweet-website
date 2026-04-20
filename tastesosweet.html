@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TasteSoSweet - Because Adulting Needs Candy</title>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Harunoumi:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Playlist';
+  src:
+      url('./fonts/Title/playlist-script.woff2') format('woff2'),
+      url('./fonts/Title/playlist-script.woff') format('woff'),
+      url('./fonts/Title/playlist-script.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+  :root {
+    --pink: #ff66c4;
+    --deep-pink: #c0327a;
+    --soft-pink: #FFD6EC;
+    --lavender: #EDE8F5;
+    --purple: #7C5CBF;
+    --text: #2D1B2E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Kaisei Harunoumi', Georgia, serif; color: var(--text); overflow-x: hidden; background: #fff; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 110px;
+    background: linear-gradient(135deg, #ff66c4 0%, #ff66c4 100%);
+    box-shadow: 0 4px 24px rgba(255,45,135,0.35);
+  }
+  nav img.nav-logo { height: 100px; object-fit: contain; }
+  nav ul { list-style: none; display: flex; gap: 36px; align-items: center; }
+  nav ul li a {
+    text-decoration: none; font-size: 0.78rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(255,255,255,0.88); font-weight: 600;
+    font-family: 'Kaisei Harunoumi', serif; transition: color 0.2s;
+  }
+  nav ul li a:hover { color: #fff; }
+  nav .nav-cta {
+    background: rgba(255,255,255,0.18) !important; color: #fff !important;
+    padding: 9px 22px; border-radius: 50px; border: 2px solid rgba(255,255,255,0.55);
+    transition: background 0.2s !important;
+  }
+  nav .nav-cta:hover { background: rgba(255,255,255,0.32) !important; }
+
+  /* ── HERO — seamless pink block ── */
+  .hero {
+    margin-top: 85px;
+    position: relative;
+    overflow: hidden;
+    background: var(--pink);
+  }
+  .hero-img {
+    width: 100%; height: 65vh; min-height: 340px;
+    object-fit: cover; object-position: center;
+    display: block;
+  }
+  /* Pink band flows directly below with zero gap */
+  .hero-band {
+    background: var(--pink);
+    padding: 30px 20px 26px;
+    text-align: center;
+    /* no border, no margin, seamless */
+  }
+  .hero-band .hero-script {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: #fff;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+  }
+  .hero-band .hero-tagline {
+    font-family: 'Kaisei Harunoumi', serif;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 0.22em; font-size: 0.82rem;
+    text-transform: uppercase; margin-top: 8px; font-weight: 500;
+  }
+
+  /* ── STRIP — same pink, seamless ── */
+  .strip {
+    background: var(--pink);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    padding: 14px 20px 28px;
+    letter-spacing: 0.32em;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-family: 'Kaisei Harunoumi', serif;
+    /* no border-top, no border-bottom */
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-head { text-align: center; padding: 64px 20px 44px; }
+  .section-head h2 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    font-weight: 400; color: var(--purple); letter-spacing: 0.04em;
+  }
+
+  /* ── PRODUCTS ── */
+  #products { background: #fdfaff; padding-bottom: 80px; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px; max-width: 1100px; margin: 0 auto; padding: 0 40px;
+  }
+  .product-card {
+    background: #fff; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 6px 30px rgba(140,60,120,0.10);
+    transition: transform 0.3s, box-shadow 0.3s; position: relative;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(255,45,135,0.18); }
+  .product-card .badge {
+    position: absolute; top: 16px; left: 16px; background: var(--purple);
+    color: #fff; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 50px; font-weight: 700; z-index: 2;
+    font-family: 'Kaisei Harunoumi', serif;
+  }
+  .product-card img { width: 100%; height: 280px; object-fit: cover; display: block; }
+  .product-info { padding: 24px 28px 28px; border-top: 3px solid var(--soft-pink); }
+  .product-info h3 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: 1.7rem; font-weight: 400; margin-bottom: 4px;
+  }
+  .product-info .subtitle {
+    font-family: 'Kaisei Harunoumi', serif;
+    color: var(--purple); font-size: 0.82rem; letter-spacing: 0.08em; margin-bottom: 14px;
+  }
+  .product-info ul { list-style: none; padding: 0; }
+  .product-info ul li {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.85rem; color: #6a5878; padding: 3px 0; line-height: 1.5;
+  }
+  .product-info ul li::before { content: '✦ '; color: var(--pink); font-size: 0.65rem; }
+  .product-price {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--soft-pink);
+  }
+  .product-price .price {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 1.6rem; font-weight: 700; color: var(--pink);
+  }
+  .product-price .price span { font-size: 0.9rem; }
+  .qty-ctrl { display: flex; align-items: center; gap: 10px; }
+  .qty-ctrl button {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid var(--purple); background: transparent;
+    color: var(--purple); font-size: 1.1rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .qty-ctrl button:hover { background: var(--purple); color: #fff; }
+  .qty-ctrl span { font-size: 1rem; min-width: 20px; text-align: center; font-weight: 600; }
+  .add-to-cart {
+    display: block; width: 100%; margin-top: 14px; padding: 13px;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--deep-pink) 100%);
+    color: #fff; border: none; border-radius: 50px;
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; font-weight: 700; transition: all 0.25s;
+    box-shadow: 0 4px 14px rgba(255,45,135,0.3);
+  }
+  .add-to-cart:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,45,135,0.4); }
+
+  /* ── JUST SO YOU KNOW ── */
+  #jsyk { background: var(--lavender); padding-bottom: 80px; }
+  .jsyk-cloud-wrap { text-align: center; padding-top: 60px; }
+  .thought-bubble {
+    display: inline-block;
+    background: var(--pink); color: #fff;
+    padding: 10px 28px; border-radius: 50px;
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 700;
+    box-shadow: 0 4px 16px rgba(255,102,196,0.35);
+  }
+  .jsyk-section-title { text-align: center; padding: 52px 20px 44px; }
+  .jsyk-section-title h2 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    font-weight: 400; color: var(--purple); letter-spacing: 0.04em;
+  }
+  .jsyk-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px; max-width: 960px; margin: 0 auto; padding: 0 40px;
+  }
+  .jsyk-item { text-align: center; }
+  .jsyk-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(140,60,180,0.15);
+  }
+
+ .jsyk-circle img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  object-position: center center;
+ }
+  .jsyk-item h4 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: 1.45rem; font-weight: 400; color: var(--pink); margin-bottom: 8px;
+  }
+  .jsyk-item p {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.88rem; line-height: 1.65; color: #5a4868; max-width: 220px; margin: 0 auto;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: #fff; }
+  .about-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; padding: 80px 60px;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img { width: 100%; border-radius: 24px; box-shadow: 0 16px 60px rgba(200,60,160,0.18); display: block; }
+  .about-img-wrap::before {
+    content: ''; position: absolute; top: -16px; left: -16px; right: 16px; bottom: 16px;
+    border-radius: 24px; border: 3px solid var(--soft-pink); z-index: -1;
+  }
+  .about-text .eyebrow {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 14px; font-weight: 700;
+  }
+  .about-text h2 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 400; margin-bottom: 22px; line-height: 1.2;
+  }
+  .about-text p {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.95rem; line-height: 1.85; color: #5a4868; margin-bottom: 16px;
+  }
+  .about-btn {
+    display: inline-block; margin-top: 16px; padding: 14px 36px;
+    background: transparent; border: 2px solid var(--pink); color: var(--pink);
+    border-radius: 50px; font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    cursor: pointer; font-weight: 700; text-decoration: none; transition: all 0.25s;
+  }
+  .about-btn:hover { background: var(--pink); color: #fff; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: #fdfaff; padding-bottom: 80px; }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px; max-width: 900px; margin: 0 auto; padding: 0 40px;
+  }
+  .step {
+    text-align: center; padding: 32px 24px; background: #fff; border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(140,60,180,0.08); transition: transform 0.3s;
+  }
+  .step:hover { transform: translateY(-6px); }
+  .step .num {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink), var(--deep-pink));
+    color: #fff; font-size: 1.3rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; box-shadow: 0 4px 14px rgba(255,45,135,0.3);
+    font-family: 'Kaisei Harunoumi', serif;
+  }
+  .step h4 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: 1.4rem; font-weight: 400; margin-bottom: 10px;
+  }
+  .step p { font-family: 'Kaisei Harunoumi', serif; font-size: 0.83rem; color: #7a6080; line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--deep-pink) 100%);
+    padding: 80px 40px; text-align: center; color: #fff;
+  }
+  #contact h2 {
+    font-family: 'Playlist', 'Segoe Script', cursive;
+    font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 400; margin-bottom: 14px;
+  }
+  #contact p {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 1rem; opacity: 0.88; margin-bottom: 36px; max-width: 420px; margin-left: auto; margin-right: auto;
+  }
+  .contact-form { max-width: 520px; margin: 0 auto; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; padding: 14px 20px;
+    background: rgba(255,255,255,0.18); border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 12px; color: #fff; font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.9rem; margin-bottom: 16px; outline: none; transition: border-color 0.2s;
+  }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.65); }
+  .contact-form input:focus, .contact-form textarea:focus { border-color: rgba(255,255,255,0.85); }
+  .contact-form textarea { height: 120px; resize: vertical; }
+  .contact-form button {
+    width: 100%; padding: 16px; background: #fff; color: var(--pink);
+    border: none; border-radius: 50px; font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; font-weight: 700; transition: all 0.25s;
+  }
+  .contact-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+
+  /* ── FOOTER — simple pink ── */
+  footer {
+    background: var(--pink);
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+    padding: 44px 40px 36px;
+  }
+  footer img.footer-logo {
+    height: 150px; object-fit: contain;
+    margin-bottom: 18px; display: block; margin-left: auto; margin-right: auto;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .footer-links a {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-divider {
+    width: 60px; height: 2px; background: rgba(255,255,255,0.35);
+    margin: 0 auto 18px; border-radius: 2px;
+  }
+  .footer-copy {
+    font-family: 'Kaisei Harunoumi', serif;
+    font-size: 0.78rem; color: rgba(255,255,255,0.65); letter-spacing: 0.06em;
+  }
+  .footer-copy strong { color: #fff; }
+
+  /* ── WHATSAPP ── */
+  .whatsapp-btn {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(37,211,102,0.45); text-decoration: none;
+    transition: transform 0.2s; animation: pulse 2.5s infinite;
+  }
+  .whatsapp-btn:hover { transform: scale(1.12); }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 6px 30px rgba(37,211,102,0.7); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    nav ul { display: none; }
+    .about-inner { grid-template-columns: 1fr; padding: 60px 28px; }
+    .products-grid, .jsyk-grid, .steps-grid { padding: 0 20px; }
+    .footer-links { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <img class="nav-logo" src="logo/NavLogo.png" alt="Nav Logo">
+  <ul>
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#jsyk">Why Us</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="margin-top:72px; background: var(--pink);">
+  <img class="hero-img" src="images/Website Background.png" alt="TasteSoSweet Sprinkles Background">
+  <div class="hero-band">
+    <div class="hero-script">TasteSoSweet</div>
+    <div class="hero-tagline">Because Adulting Needs Candy</div>
+  </div>
+  <div class="strip">Study Break Snacks</div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-head">
+    <h2>Candy Factory</h2>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card">
+      <span class="badge">New Arrival</span>
+      <img src="products/smallbox.png" alt="Small Box Quick Boost">
+      <div class="product-info">
+        <h3>Small Box</h3>
+        <div class="subtitle">Quick Boost</div>
+        <ul>
+          <li>Powerade 2x</li><li>5-Star 2x</li><li>Doritos 2x</li>
+          <li>TasteSoSweet Sweets 2x</li><li>Bioplus 2x</li>
+        </ul>
+        <div class="product-price">
+          <div class="price"><span>R</span>250<span>,00</span></div>
+          <div class="qty-ctrl">
+            <button onclick="this.nextElementSibling.textContent=Math.max(1,+this.nextElementSibling.textContent-1)">−</button>
+            <span>1</span>
+            <button onclick="this.previousElementSibling.textContent=+this.previousElementSibling.textContent+1">+</button>
+          </div>
+        </div>
+        <button class="add-to-cart" onclick="alert('Added to cart! 🍬')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="badge">New Arrival</span>
+      <img src="products/mediumbox.png" alt="Medium Box Study Fuel">
+      <div class="product-info">
+        <h3>Medium Box</h3>
+        <div class="subtitle">Study Fuel</div>
+        <ul>
+          <li>Powerade 2x</li><li>Sprite/Coke 1.5L 2x</li><li>5-Star 2x</li>
+          <li>Doritos 2x</li><li>TasteSoSweet Sweets 4x</li><li>Biltong 2x</li><li>Bioplus 2x</li>
+        </ul>
+        <div class="product-price">
+          <div class="price"><span>R</span>350<span>,00</span></div>
+          <div class="qty-ctrl">
+            <button onclick="this.nextElementSibling.textContent=Math.max(1,+this.nextElementSibling.textContent-1)">−</button>
+            <span>1</span>
+            <button onclick="this.previousElementSibling.textContent=+this.previousElementSibling.textContent+1">+</button>
+          </div>
+        </div>
+        <button class="add-to-cart" onclick="alert('Added to cart! 🍬')">Add to Cart</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <span class="badge">New Arrival</span>
+      <img src="products/largebox.png" alt="Large Box Exam Survival Kit">
+      <div class="product-info">
+        <h3>Large Box</h3>
+        <div class="subtitle">Exam Survival Kit</div>
+        <ul>
+          <li>Powerade 4x</li><li>Sprite/Coke 1.5L 3x</li><li>5-Star 3x</li>
+          <li>Doritos 4x</li><li>TasteSoSweet Sweets 5x</li><li>Biltong 3x</li>
+          <li>Bioplus 3x</li><li>Study Teddy</li>
+        </ul>
+        <div class="product-price">
+          <div class="price"><span>R</span>450<span>,00</span></div>
+          <div class="qty-ctrl">
+            <button onclick="this.nextElementSibling.textContent=Math.max(1,+this.nextElementSibling.textContent-1)">−</button>
+            <span>1</span>
+            <button onclick="this.previousElementSibling.textContent=+this.previousElementSibling.textContent+1">+</button>
+          </div>
+        </div>
+        <button class="add-to-cart" onclick="alert('Added to cart! 🍬')">Add to Cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- JUST SO YOU KNOW -->
+<section id="jsyk">
+  <div class="jsyk-cloud-wrap">
+    <div class="thought-bubble">Just So You Know</div>
+  </div>
+  <div class="jsyk-section-title">
+    <h2>Why TasteSoSweet?</h2>
+  </div>
+  <div class="jsyk-grid">
+    <div class="jsyk-item">
+      <div class="jsyk-circle" style="background: linear-gradient(135deg, #B5F0E3, #7EDECE);">
+        <img src="images/Hand Picked with Love.png" alt="Handpicked with Love">
+      </div>
+      <h4>Handpicked with Love</h4>
+      <p>Every box is carefully packed with quality snacks students actually love.</p>
+    </div>
+    <div class="jsyk-item">
+      <div class="jsyk-circle" style="background: linear-gradient(135deg, #FFB5A7, #FF8C78);">
+        <img src="images/Budget Friendly.png" alt="Budget-Friendly Always">
+      </div>
+      <h4>Budget-Friendly Always</h4>
+      <p>We keep it sweet, not pricey.</p>
+    </div>
+    <div class="jsyk-item">
+      <div class="jsyk-circle" style="background: linear-gradient(135deg, #C3B1E8, #9B7FD4);">
+        <img src="images/Delivered Fresh.png" alt="Delivered Fresh">
+      </div>
+      <h4>Delivered Fresh</h4>
+      <p>Snacks are packed and delivered within 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap">
+      <img src="images/About Me.jpg" alt="The face behind TasteSoSweet">
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">Our Story</div>
+      <h2>The Sweet Mind Behind It All</h2>
+      <p>TasteSoSweet was born from one simple truth: university is hard, and snacks make everything better. What started as a side hustle delivering treats to friends became a full-on mission to fuel every student's late-night study session.</p>
+      <p>Every box is packed with love, intention, and the kind of snacks that actually hit because you deserve more than sad vending machine crackers at 2am.</p>
+      <a href="#contact" class="about-btn">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-head">
+    <h2>How It Works</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>Pick Your Box</h4>
+      <p>Choose from Small, Medium, or Large depending on your snack needs.</p>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>Place Your Order</h4>
+      <p>Send us a WhatsApp or fill in the contact form — we'll confirm within the hour.</p>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>Get Delivered</h4>
+      <p>Fresh snacks delivered to your door within 24 hours. That's it!</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Order Your Snack Box</h2>
+  <p>Fill in the form below and we'll get back to you ASAP</p>
+  <div class="contact-form">
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="WhatsApp Number">
+    <input type="email" placeholder="Email Address">
+    <textarea placeholder="Which box are you ordering? Any special requests?"></textarea>
+    <button>Send My Order ✦</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo" src="logo/NavLogo.png" alt="Nav Logo">
+  <div class="footer-links">
+    <a href="#products">Shop</a>
+    <a href="#jsyk">Why Us</a>
+    <a href="#about">About</a>
+    <a href="#how">How It Works</a>
+    <a href="#contact">Order Now</a>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">
+    &copy; 2025 <strong>TasteSoSweet®</strong> — Because Adulting Needs Candy. Made with ♥ in South Africa.
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a class="whatsapp-btn" href="https://wa.me/27000000000" target="_blank" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+</body>
+</html>
